@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: darkslategrey;
+        /* color-scheme: light dark; */
+    }
+    .nav {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+        margin-top: 50px;
+
+    }
+
+    .ecomerse {
+        align-items: center;
+        gap: 20px;
+        justify-content: center;
+        display: flex;
+        margin-bottom: 30px;
+
+    }
+
+    #search-bar {
+        width: 500px;
+        height: 40px;
+        background-color: rgb(186, 182, 182);
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        border-radius: 30px;
+        text-wrap: 10px;
+        padding: 10px;
+        box-shadow: 0 0 10px white;
+
+    }
+
+    .card {
+        display: flex;
+        height: 200px;
+        width: 250px;
+
+        border-radius: 30px;
+        padding: 10px;
+        /* text-align: center; */
+        position: relative;
+        box-shadow: rgba(217, 217, 227, 0.25) 0px 50px 100px -20px, rgba(115, 113, 113, 0.3) 0px 30px 60px -30px, rgba(255, 255, 255, 0.35) 0px -2px 6px 0px inset;
+    }
+
+    .card1 {
+        display: flex;
+        height: 200px;
+        width: 250px;
+
+        border-radius: 30px;
+        padding: 10px;
+        box-shadow: rgba(217, 217, 227, 0.25) 0px 50px 100px -20px, rgba(115, 113, 113, 0.3) 0px 30px 60px -30px, rgba(255, 255, 255, 0.35) 0px -2px 6px 0px inset;
+    }
+
+    .card2 {
+        display: flex;
+        height: 200px;
+        width: 250px;
+
+        border-radius: 30px;
+        padding: 10px;
+        box-shadow: rgba(217, 217, 227, 0.25) 0px 50px 100px -20px, rgba(115, 113, 113, 0.3) 0px 30px 60px -30px, rgba(255, 255, 255, 0.35) 0px -2px 6px 0px inset;
+
+    }
+    img{
+        max-height: 200px;
+        width: 250px;
+        display: flex;
+        border-radius: 30px;
+
+    }
+    img:hover{
+        transform: scale(1.1);
+        transition: 0.5s;
+    }
+
+
+</style>
+
+<body>
+    <div class="nav">
+        <input type="search" id="search-bar" name="Search" placeholder="Search" >
+    </div>
+    <div class="ecomerse">
+        <div class="card" id="shirt"><img src="https://images.pexels.com/photos/13183473/pexels-photo-13183473.jpeg" alt=""></div>
+        <div class="card1" id="tshirt"><img src="https://images.pexels.com/photos/32963962/pexels-photo-32963962.jpeg" alt=""></div>
+        <div class="card2" id="jacket"><img src="https://images.pexels.com/photos/18838615/pexels-photo-18838615.jpeg" alt=""></div>
+    </div>
+    <div class="ecomerse">
+        <div class="card" id="hoodie"><img src="https://images.pexels.com/photos/12555806/pexels-photo-12555806.png" alt=""></div>
+        <div class="card1" id="pants"><img src="https://images.pexels.com/photos/11716436/pexels-photo-11716436.jpeg" alt=""></div>
+        <div class="card2" id="sweater"><img src="https://images.pexels.com/photos/6842495/pexels-photo-6842495.jpeg" alt=""></div>
+    </div>
+
+
+    <script>
+
+const searchBar = document.getElementById("search-bar");
+
+
+const allCards = document.querySelectorAll('.ecomerse >div');
+
+
+searchBar.addEventListener("keydown", function(event) {
+    
+
+    if (event.key === "Enter") {
+        
+
+        event.preventDefault(); 
+
+        const searchText = searchBar.value.toLowerCase().trim();
+
+
+        allCards.forEach(function(card) {
+            
+
+            const cardId = card.id.toLowerCase();
+
+
+            if (searchText === "" || cardId.includes(searchText)) {
+
+                card.style.display = "flex"; 
+            } else {
+
+                card.style.display = "none"; 
+            }
+        });
+    }
+});
+    </script>
+</body>
+
+</html>
